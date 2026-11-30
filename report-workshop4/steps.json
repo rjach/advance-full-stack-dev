@@ -1,0 +1,194 @@
+[
+  {
+    "section": "1. Registration",
+    "title": "Register successfully: form filled",
+    "desc": "Valid name, email and password entered on /register.",
+    "file": "shots/01.png"
+  },
+  {
+    "section": "1. Registration",
+    "title": "Register successfully: redirected and logged in",
+    "desc": "New user is authenticated and redirected to Courses; navbar now shows Courses, Students and Log Out.",
+    "file": "shots/02.png"
+  },
+  {
+    "section": "2. Registration validation",
+    "title": "Missing fields",
+    "desc": "Submitting an empty form is rejected with per-field errors.",
+    "file": "shots/03.png"
+  },
+  {
+    "section": "2. Registration validation",
+    "title": "Duplicate email",
+    "desc": "Registering alice@example.com again is rejected.",
+    "file": "shots/04.png"
+  },
+  {
+    "section": "2. Registration validation",
+    "title": "Invalid email",
+    "desc": "A malformed email is rejected.",
+    "file": "shots/05.png"
+  },
+  {
+    "section": "2. Registration validation",
+    "title": "Mismatched passwords",
+    "desc": "Password and confirmation differ, so registration is rejected.",
+    "file": "shots/06.png"
+  },
+  {
+    "section": "3. Default role",
+    "title": "Newly registered users receive the \"user\" role",
+    "desc": "Mallory registered with a forged role=admin field (HTTP 302). The role column was determined by the app, not the request.",
+    "file": "shots/07.png"
+  },
+  {
+    "section": "4. Protected routes",
+    "title": "Guest visits /courses",
+    "desc": "Redirected to http://127.0.0.1:8004/login.",
+    "file": "shots/08.png"
+  },
+  {
+    "section": "4. Protected routes",
+    "title": "Guest visits /students",
+    "desc": "Redirected to http://127.0.0.1:8004/login.",
+    "file": "shots/09.png"
+  },
+  {
+    "section": "4. Protected routes",
+    "title": "Guest visits /courses/create",
+    "desc": "Redirected to http://127.0.0.1:8004/login.",
+    "file": "shots/10.png"
+  },
+  {
+    "section": "4. Protected routes",
+    "title": "Logged-out navbar",
+    "desc": "Guests only see Register and Login.",
+    "file": "shots/11.png"
+  },
+  {
+    "section": "5. Invalid login",
+    "title": "Wrong password",
+    "desc": "Rejected with a generic message.",
+    "file": "shots/12.png"
+  },
+  {
+    "section": "5. Invalid login",
+    "title": "Unknown email",
+    "desc": "Identical message, so the app does not reveal whether the account exists.",
+    "file": "shots/13.png"
+  },
+  {
+    "section": "6. Login",
+    "title": "Login form filled",
+    "desc": "Valid credentials entered.",
+    "file": "shots/14.png"
+  },
+  {
+    "section": "6. Login",
+    "title": "Login successful",
+    "desc": "Authenticated user lands on the app with the logged-in navbar.",
+    "file": "shots/15.png"
+  },
+  {
+    "section": "7. Session regeneration",
+    "title": "Session id changes at login",
+    "desc": "The session cookie issued before login is replaced after login (session fixation protection).",
+    "file": "shots/16.png"
+  },
+  {
+    "section": "8. Logout",
+    "title": "Logged out",
+    "desc": "Logout is a POST form; user is returned to the login page.",
+    "file": "shots/17.png"
+  },
+  {
+    "section": "8. Logout",
+    "title": "Protected page after logout",
+    "desc": "Visiting /courses now redirects to http://127.0.0.1:8004/login.",
+    "file": "shots/18.png"
+  },
+  {
+    "section": "7. Session regeneration",
+    "title": "Session id changes again on re-login",
+    "desc": "Across login → logout → re-login the session id is different every time.",
+    "file": "shots/19.png"
+  },
+  {
+    "section": "9. Password security",
+    "title": "Passwords stored hashed",
+    "desc": "Plain-text password \"password123\" is nowhere in the users table; only bcrypt hashes are stored.",
+    "file": "shots/20.png"
+  },
+  {
+    "section": "10. Owner isolation",
+    "title": "Alice creates 'Alice Laravel Basics'",
+    "desc": "Alice sees her own course in her list.",
+    "file": "shots/21.png"
+  },
+  {
+    "section": "10. Owner isolation",
+    "title": "Bob's course list",
+    "desc": "Bob sees only 'Bob Docker Intro'; Alice's course is not listed.",
+    "file": "shots/22.png"
+  },
+  {
+    "section": "10. Owner isolation",
+    "title": "Bob tries to view Alice's course",
+    "desc": "GET /courses/1 returns 403 Forbidden.",
+    "file": "shots/23.png"
+  },
+  {
+    "section": "10. Owner isolation",
+    "title": "Bob tries to edit Alice's course",
+    "desc": "GET /courses/1/edit returns 403 Forbidden.",
+    "file": "shots/24.png"
+  },
+  {
+    "section": "10. Owner isolation",
+    "title": "Bob tries to delete Alice's course",
+    "desc": "DELETE /courses/1 with a valid CSRF token returned HTTP 403; the course still exists.",
+    "file": "shots/25.png"
+  },
+  {
+    "section": "11. Admin access",
+    "title": "Admin sees every user's courses",
+    "desc": "Admin list shows both courses with an Owner column.",
+    "file": "shots/26.png"
+  },
+  {
+    "section": "11. Admin access",
+    "title": "Admin views Alice's course",
+    "desc": "Allowed (200).",
+    "file": "shots/27.png"
+  },
+  {
+    "section": "11. Admin access",
+    "title": "Admin edits Alice's course",
+    "desc": "Update succeeds.",
+    "file": "shots/28.png"
+  },
+  {
+    "section": "11. Admin access",
+    "title": "Admin deletes Bob's course",
+    "desc": "Delete succeeds; only Alice's course remains.",
+    "file": "shots/29.png"
+  },
+  {
+    "section": "11. Admin access",
+    "title": "Students are shared",
+    "desc": "Admin (like any user) can manage students.",
+    "file": "shots/30.png"
+  },
+  {
+    "section": "12. Correct owner id",
+    "title": "user_id saved from the authenticated user",
+    "desc": "Alice's course carries Alice's id. The form has no user_id field and the controller ignores it (not fillable).",
+    "file": "shots/31.png"
+  },
+  {
+    "section": "13. Shared students",
+    "title": "Bob sees the student Alice created",
+    "desc": "Students belong to the institute, not to a user.",
+    "file": "shots/32.png"
+  }
+]
